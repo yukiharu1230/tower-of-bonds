@@ -7,8 +7,9 @@
  const safe=p=>typeof p==='string'&&((AUDIO.test(p)&&!p.includes('..')&&!p.includes('//'))||!!root.TowerLocalRoster?.isAllowedAudio?.(p)||!!root.TowerPractice?.isAllowedAudio?.(p));
  function load(){try{const s=JSON.parse(root.localStorage.getItem(KEY)||'{}');for(const k of types)if(Number.isFinite(s[k]))settings[k]=Math.min(100,Math.max(0,Math.round(s[k])))}catch{}}
  function store(){try{root.localStorage.setItem(KEY,JSON.stringify(settings))}catch{}}
- function setVolume(kind,value){if(!types.includes(kind)||!Number.isFinite(+value))return;settings[kind]=Math.min(100,Math.max(0,Math.round(+value)));if(kind==='bgm'&&bgm)bgm.volume=settings[kind]/100;if(kind==='voice'&&voice)voice.volume=settings[kind]/100;if(kind==='se')for(const a of se)a.volume=settings[kind]/100;store()}
- function create(path,kind){try{const a=new root.Audio(path);a.preload='none';a.volume=settings[kind]/100;return a}catch{return null}}
+ function trackVolume(kind,path){return settings[kind]/100*(kind==='bgm'?(root.TowerAudioPreset?.bgmGain?.(path)??1):1)}
+ function setVolume(kind,value){if(!types.includes(kind)||!Number.isFinite(+value))return;settings[kind]=Math.min(100,Math.max(0,Math.round(+value)));if(kind==='bgm'&&bgm)bgm.volume=trackVolume('bgm',current);if(kind==='voice'&&voice)voice.volume=settings[kind]/100;if(kind==='se')for(const a of se)a.volume=settings[kind]/100;store()}
+ function create(path,kind){try{const a=new root.Audio(path);a.preload='none';a.volume=trackVolume(kind,path);return a}catch{return null}}
  function clear(a){if(!a)return;try{a.pause();a.removeAttribute('src');a.load()}catch{}}
  function attempt(a){if(!a)return Promise.resolve(false);try{return Promise.resolve(a.play()).then(()=>true,()=>false)}catch{return Promise.resolve(false)}}
  function unlock(){if(unlocked)return;unlocked=true;if(wanted)music(wanted)}

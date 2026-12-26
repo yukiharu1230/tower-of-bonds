@@ -6,5 +6,21 @@ function state(c,ms=Date.now()){let p;try{p=normalize(c)}catch{return {open:fals
 function fromJST(v){if(!v)return '';if(!/^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(v))throw Error('日時形式を確認してください');return canonicalDate(v+':00+09:00')}
 function toJST(v){if(!v)return '';return new Date(Date.parse(v)+9*3600000).toISOString().slice(0,16)}
 function describe(c){const s=state(c);return (s.season?s.season+' ／ ':'')+s.text+(s.openAt||s.closeAt?'（'+(toJST(s.openAt).replace('T',' ')||'開始指定なし')+' ～ '+(toJST(s.closeAt).replace('T',' ')||'終了指定なし')+' JST）':'（日時指定なし）')}
-return {normalize,state,fromJST,toJST,describe}
+// Public pages only read public schedule and human-check settings, never an operator key.
+function remoteURL(c,kind){
+ if(!['applications','results'].includes(kind))return '';
+ try{const u=new URL(c?.endpoint);if(u.protocol!=='https:'||!/^([a-z0-9]{20})\.supabase\.co$/.test(u.hostname)||u.port||u.username||u.password||u.search||u.hash||u.pathname!=='/functions/v1/tob-intake/'+kind)return '';u.pathname='/functions/v1/tob-intake/intake-status';u.searchParams.set('kind',kind);return u.href}catch{return ''}
+}
+async function fetchPublic(c,kind){
+ const url=remoteURL(c,kind);if(!url)return c;
+ const r=await fetch(url,{cache:'no-store',credentials:'omit',redirect:'error',signal:AbortSignal.timeout(10000)});
+ const d=await r.json();if(!r.ok||d.ok!==true||d.kind!==kind)throw Error('公開受付状況を確認できません。');
+ return {...c,...normalize(d.period)};
+}
+function watchPublic(node,c,kind,onUpdate,onFailure){
+ if(!remoteURL(c,kind))return;
+ let timer;const loop=async()=>{if(!node.isConnected)return;try{const now=await fetchPublic(c,kind);if(node.isConnected)onUpdate(now)}catch(e){if(node.isConnected)onFailure(e)}finally{if(node.isConnected)timer=setTimeout(loop,30000)}};
+ timer=setTimeout(loop,0);return ()=>clearTimeout(timer);
+}
+return {normalize,state,fromJST,toJST,describe,remoteURL,fetchPublic,watchPublic}
 });
