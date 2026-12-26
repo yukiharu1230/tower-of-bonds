@@ -1,0 +1,22 @@
+/* One geometry for real timeline diamonds and their creator previews. The inner
+   square counter-rotates the outer 45° border; crop is entirely CSS/offline-safe. */
+.order-portrait-frame{position:absolute;width:141.421356%;height:141.421356%;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-45deg);overflow:hidden;pointer-events:none}
+.turn-icon .order-portrait-frame .order-portrait-managed,.order-preview-tile .order-portrait-frame .order-portrait-managed{position:absolute;display:block;max-width:none;max-height:none;object-fit:fill;object-position:center;transform:none;clip-path:none;margin:0;padding:0}
+.order-placeholder .order-portrait-frame .order-portrait-managed{visibility:hidden}
+.order-placeholder:after{content:'◇';position:absolute;inset:0;display:grid;place-items:center;transform:rotate(-45deg);color:#b7cbdc;font-size:16px}
+.order-preview-tile{width:var(--order-preview-size,104px);height:var(--order-preview-size,104px);border:1px solid #bfc8d7;position:relative;background:#101928;transform:rotate(45deg);overflow:hidden;isolation:isolate;flex:none}
+.order-preview-real{--order-preview-size:47px}
+.order-portrait-controls{grid-column:1/-1;display:grid;grid-template-columns:230px minmax(0,1fr);gap:12px 18px;border:1px solid #43576b;border-radius:6px;padding:12px;margin-top:4px;background:#111c29}
+.order-control-title{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.order-control-title strong{font-size:14px;color:#e5edf5}
+.order-preview-row{display:flex;align-items:center;justify-content:center;gap:28px;min-height:160px}
+.order-preview-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;color:#b7cadb;font-size:11px;min-width:67px}
+.order-preview-wrap:first-child{min-width:138px}
+.order-portrait-fields{display:grid;grid-template-columns:1fr;gap:6px;align-content:center}
+.order-portrait-fields label{display:grid;grid-template-columns:minmax(80px,110px) minmax(0,1fr) 83px;gap:8px;align-items:center;color:#c9d3e0;font-size:12px}
+.order-portrait-fields input{width:100%;margin:0}
+.order-portrait-fields output{text-align:right;font-variant-numeric:tabular-nums}
+.order-number-wrap{display:flex;align-items:center;gap:4px;justify-content:flex-end;font-variant-numeric:tabular-nums}
+.order-number-wrap input[type=number]{min-width:0;width:63px;box-sizing:border-box;font-size:12px;text-align:right;padding:4px 3px}
+.order-portrait-fields .hint{margin:0}
+@media(max-width:720px){.order-portrait-controls{grid-template-columns:1fr}.order-preview-row{min-height:155px}}

@@ -1,0 +1,37 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Tower of Bonds 練習戦闘</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="battle-fx.css"><link rel="stylesheet" href="novel.css"><link rel="stylesheet" href="media.css"><link rel="stylesheet" href="order-portrait.css"></head><body class="practice-only">
+<main id="stage" aria-label="100階層RPG">
+<section id="practice-wait" class="screen active" style="place-content:center;text-align:center;padding:2rem">練習戦闘を準備中…</section><section id="title" class="screen">
+ <div class="player-profile"><label for="player-name">PLAYER NAME</label><div><input id="player-name" maxlength="30" placeholder="プレイヤー名"><button id="player-register" class="mini-btn">登録</button></div><small id="player-status"></small></div>
+ <div class="title-content">
+  <p class="title-label">CHAIN QUEST SERIES <span>／</span> 100 FLOOR CHALLENGE</p>
+  <div class="title-brand"><h1><span class="brand-small">ChainQuest:</span><span class="brand-large">Tower</span><span class="brand-lower"><i>of</i> Bonds</span></h1></div>
+  <div class="title-divider"></div><p class="title-tagline">三つの絆で、百の階を越えろ。</p>
+  <nav class="title-nav" aria-label="ゲームメニュー">
+   <button id="title-new" class="title-menu-btn"><span class="menu-index">01</span><span>NEW GAME <small>新しく挑戦する</small></span><span class="title-arrow">›</span></button>
+   <button id="title-resume" class="title-menu-btn" disabled><span class="menu-index">02</span><span>CONTINUE <small id="title-resume-label">中断データなし</small></span><span class="title-arrow">›</span></button>
+   <button id="title-records" class="title-menu-btn"><span class="menu-index">03</span><span>RECORDS <small>突破記録</small></span><span class="title-arrow">›</span></button>
+  </nav>
+  <div class="title-tools"><button id="title-lab" class="minor-link">効果検証</button><a class="minor-link" href="editor/index.html" target="_blank" rel="noopener">制作エディター</a></div>
+ </div>
+ <footer class="title-footer"><span>Chain Bell</span><span>PROTOTYPE 0.9.1</span></footer>
+</section>
+<section id="selection" class="screen">
+ <header class="select-head"><div class="select-title-group"><button id="title-back" class="mini-btn">‹ タイトル</button><div><small>ChainQuest: Tower of Bonds</small><h1>挑戦の編成 <span>PARTY FORMATION</span></h1></div></div><div class="counter"><span>編成コスト</span><strong id="cost">0</strong><b> / <span id="cost-cap">9</span></b><div class="cost-meter" id="cost-meter"></div><span id="members">0 / 3人</span></div></header>
+ <div class="select-content"><div class="roster-pane"><div class="roster-toolbar"><label><span>検索</span><input type="search" id="roster-search" placeholder="名前・役割" aria-label="キャラクター検索"></label><label><span>ランク</span><select id="rank-filter"><option value="">すべて</option></select></label><label><span>役割</span><select id="role-filter"><option value="">すべて</option></select></label><span id="roster-count" aria-live="polite"></span></div><div id="local-roster-tools"></div><div id="roster" class="roster"></div></div><aside class="select-side"><h2>編成メンバー <span id="party-slot-count"></span></h2><div id="selected"></div><p id="party-hint" class="hint">1〜3名、コスト9以内。</p><button id="start" class="main-btn" disabled>挑戦開始</button><button id="resume" class="btn" hidden>中断から再開</button><button id="show-records" class="btn">突破記録</button><button id="lab" class="btn">効果検証</button><a class="editor-link" href="editor/index.html" target="_blank" rel="noopener">制作エディター</a><button id="clear-records" class="hidden" hidden></button></aside></div>
+ <footer class="select-footer"><span>固定100階層の試遊版 ／ キャラクターの能力は仮設定</span><span>登録キャラクターから1〜3名を選択</span></footer>
+</section>
+<section id="battle" class="screen">
+ <header class="battle-head"><div class="badge"><strong id="floor-number">TEST</strong></div><span id="play-time" class="run-timer">00:00:00</span><span id="local-battle-label" class="local-tag" hidden>ローカル編成</span><div class="badge turn-badge">TURN <strong id="round-number">01</strong></div><button id="practice-log" class="mini-btn">ログ</button><button id="lab-exit" class="mini-btn" hidden>検証終了</button></header>
+ <div class="arena"><img id="enemy-art" alt=""><div class="enemy-caption"><div id="enemy-name"></div><div class="enemy-hp-row"><div class="meter enemy-meter"><i id="enemy-hp-bar"></i></div><span id="enemy-hp-text"></span></div><div id="enemy-effects"></div><div id="enemy-warning" hidden></div></div><aside class="turn-rail" aria-label="行動順"><span class="turn-rail-label">ORDER</span><div class="timeline" id="timeline"></div></aside></div>
+ <div id="party" class="party"></div>
+ <div class="battle-footer"><div id="log" class="log" aria-live="polite"></div><div class="commands"><button id="attack" class="command">攻撃</button><button id="defend" class="command">防御</button><button id="skills" class="command">スキル</button></div></div>
+ <div id="skill-panel" class="skill-panel" hidden><header><span id="skill-title">スキル選択</span><button id="close-skills" class="mini-btn">閉じる ×</button></header><div id="skill-list"></div></div>
+ <div id="target-panel" class="target-panel" hidden><span id="target-text">対象を選んでください</span><button id="cancel-target" class="mini-btn">戻る</button></div>
+</section>
+<section id="result" class="screen result-screen">
+ <div class="result-box"><small id="result-kicker"></small><h1 id="result-title"></h1><div id="result-info"></div><div id="result-party"></div><div id="result-submit"></div><div class="result-actions"><button id="next" class="main-btn">次の階へ</button><button id="suspend" class="btn">中断する</button><button id="return" class="btn">編成画面へ</button></div></div>
+</section>
+<div id="modal" class="modal" hidden><div class="modal-inner"><h2 id="modal-title"></h2><div id="modal-body"></div><button id="modal-close" class="btn">閉じる</button></div></div>
+</main>
+<script>window.TOB_PRACTICE_ONLY=true;const CHARACTERS=[],FLOORS=[];</script><script src="rules.js"></script><script src="enemy-skills.js"></script><script src="engine.js"></script><script src="submission-media.js"></script><script src="practice.js"></script><script src="audio-preset.js"></script><script src="media.js"></script><script src="battle-fx.js"></script><script src="roster-view.js"></script><script src="decision-clock.js"></script><script src="order-portrait.js"></script><script src="game.js"></script>
+</body></html>

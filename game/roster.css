@@ -1,0 +1,113 @@
+/* Party formation only: no battle UI changes. */
+#selection .roster-toolbar{display:grid;grid-template-columns:minmax(11cqw,1.4fr) 5.8cqw 7cqw auto 3.5cqw;gap:.45cqw;min-height:0;align-items:end}
+#selection .roster-toolbar select{width:100%}
+#selection .roster-toolbar label:first-child{min-width:0}
+#selection #roster-count{min-width:0;align-self:end;padding-bottom:.5cqw}
+#selection .roster-toolbar-advanced{display:grid;grid-template-columns:minmax(12cqw,1fr) minmax(7cqw,.55fr) auto auto;gap:.45cqw;align-items:end;margin-top:-.2cqw}
+#selection .roster-toolbar-advanced label{display:flex;flex-direction:column;gap:.2cqw;color:#bac7d8;font-size:.87cqw;min-width:0}
+#selection .roster-toolbar-advanced select{width:100%;height:2.25cqw;padding:.35cqw .55cqw;font:inherit;font-size:1.05cqw;color:#f1f3f7;background:#151f2d;border:1px solid #768ba4;outline-offset:2px;min-width:0}
+#selection .roster-toolbar-advanced button{height:2.25cqw;white-space:nowrap}
+#selection .roster{grid-auto-rows:minmax(10.6cqw,calc((100% - 1.5cqw)/3))}
+#selection .roster-card .roster-name{font-size:1.2cqw;max-width:74%;overflow-wrap:anywhere}
+#selection .roster-card .roster-rank-row{gap:.3cqw}
+#selection .roster-card .role{font-size:.78cqw;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+#selection .roster-card .rank{margin:.2cqw .25cqw .1cqw 0}
+#selection .role-badges{display:flex;flex-wrap:wrap;gap:.2cqw;max-width:96%;margin-top:.23cqw;line-height:1.2}
+#selection .role-badge{display:inline-block;padding:.16cqw .34cqw;border:1px solid #9eafc2;background:#101c2be8;color:#d7e8ff;border-radius:.22cqw;font-size:.7cqw;white-space:nowrap;min-width:2cqw;text-align:center}
+#selection .role-badge.attack{border-color:#e8a19a;color:#ffd2cb;background:#412322ed}
+#selection .role-badge.heal{border-color:#96d9af;color:#c5f6d4;background:#153d2bed}
+#selection .role-badge.guard{border-color:#b0c6e8;color:#d6e5ff;background:#293d5aed}
+#selection .role-badge.support{border-color:#ebc77d;color:#ffedb7;background:#41321ced}
+#selection .role-badge.control{border-color:#c0a8ed;color:#e4ceff;background:#38284ded}
+#selection .roster-detail{position:absolute;right:3.25cqw;bottom:.5cqw;height:1.75cqw;padding:.16cqw .38cqw;border-radius:.3cqw;border:1px solid #8e9fb1;background:#101928ed;color:#e4edf8;font-size:.72cqw;z-index:2}
+#selection .roster-detail:hover{filter:brightness(1.25)}
+#selection .party-coverage{border:1px solid #607b91;border-radius:.3cqw;background:#111e2be0;padding:.42cqw .5cqw;display:flex;flex-wrap:wrap;gap:.25cqw;align-items:center}
+#selection .party-coverage b{color:#d1e2f5;font-size:.82cqw;width:100%;font-weight:600;letter-spacing:.05em}
+#selection .party-coverage .role-badge{font-size:.78cqw;min-width:0;padding:.18cqw .38cqw}
+#selection .party-coverage .role-badge.none{filter:grayscale(.85);opacity:.48}
+#selection .party-line .role-badges{grid-column:1/-1;margin:0;gap:.2cqw}
+#selection .party-line .role-badge{font-size:.72cqw}
+#selection .party-line .party-skills{font-size:.78cqw}
+#selection .party-line{min-height:0;padding:.4cqw .25cqw;gap:.25cqw}
+.roster-detail-modal .detail-roles{color:#e1d4a8;line-height:1.5}
+.roster-detail-modal .detail-stats{color:#d0dfee;margin:.55cqw 0}
+.roster-detail-modal .detail-skill{padding:.6cqw;margin:.45cqw 0;border:1px solid #6b7c91;background:#182433;border-radius:.3cqw;line-height:1.5}
+.roster-detail-modal .detail-skill b{color:#fff}.roster-detail-modal .detail-skill small{color:#b4c9e4}
+
+#selection #roster-fit-filter.current{border-color:#9ed8d6;color:#d4ffef;background:#1e4040}
+
+#selection #local-roster-tools:not(:empty){display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.2cqw .6cqw;align-items:center;padding-top:.32cqw}
+#selection #local-roster-tools strong{grid-column:1;grid-row:1}
+#selection #local-import{grid-column:2;grid-row:1;min-height:1.8cqw;padding:.24cqw .75cqw;font-size:.9cqw}
+#selection #local-roster-tools small,#selection #local-roster-tools .local-cast-list,#selection #local-cast-message{grid-column:1/-1}
+#selection #local-roster-tools .local-cast-list:empty{display:none}
+#selection #local-roster-tools .hint{margin:0;line-height:1.3}
+
+/* Official cast added in the last 14 days. */
+#selection .roster-new-badge{display:inline-flex;align-items:center;flex:none;white-space:nowrap;letter-spacing:.06em;color:#fff7d2;background:#765405;border:1px solid #edc965;border-radius:.25cqw;padding:.13cqw .36cqw;font:bold .72cqw/1.15 system-ui,sans-serif;box-shadow:0 0 .7cqw #edc96550}
+
+.role-badge.balanced{color:#f3d78b;border-color:#a78b48;background:#42371f}.role-badge.declared-role{font-weight:700}
+
+/* Distinct official and local lists; the shared party remains visible in both. */
+#selection .roster-pane{gap:.42cqw}
+#selection .cast-tabs{display:grid;grid-template-columns:1fr 1fr;gap:.4cqw;flex:none}
+#selection .cast-tab{min-height:2.8cqw;border:1px solid #778698;background:linear-gradient(160deg,#202936,#0e141d);color:#bdc9d9;font:600 1.14cqw system-ui,sans-serif;letter-spacing:.1em;cursor:pointer;border-radius:.25cqw}
+#selection .cast-tab.current{color:#f8fafc;border-color:#dae6f4;background:linear-gradient(160deg,#48596d,#161e29);box-shadow:inset 0 -.2cqw #d8e7f7}
+#selection .cast-tab:hover{filter:brightness(1.18)}
+#selection #roster-new-filter.current{background:#5d460f;border-color:#e5c978;color:#fff2bf}
+#selection #roster-new-filter[hidden],#selection #local-roster-tools[hidden]{display:none!important}
+#selection .roster-toolbar-advanced{grid-template-columns:minmax(12cqw,1fr) auto auto auto}
+#selection .roster-toolbar-advanced:has(#roster-new-filter[hidden]){grid-template-columns:minmax(12cqw,1fr) auto auto}
+
+/* Local JSON input is the only drop target. */
+#selection #local-cast-drop{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.25cqw .5cqw;padding:.4cqw;border:1px dashed #748aa4;border-radius:.25cqw;background:#142132}
+#selection #local-cast-drop .drop-hint{grid-column:1/-1;color:#b8cddd;font-size:.78cqw}
+#selection #local-cast-drop.dropping{background:#25494d;border-color:#bdf8e8;box-shadow:0 0 .5cqw #9cead080}
+#selection .party-order-tools{display:flex;align-items:start;gap:.18cqw}
+#selection .party-move{font-size:1.03cqw;line-height:1.2;padding:.18cqw .32cqw;min-width:1.48cqw;min-height:1.55cqw}
+#selection .party-move:disabled{opacity:.3;cursor:default}
+#selection .party-order-tools .party-remove{min-height:1.55cqw}
+
+/* Roster ordering and manual voice audition. */
+#selection .roster-toolbar-advanced{grid-template-columns:minmax(5.6cqw,.48fr) minmax(8cqw,1fr) auto auto auto}
+#selection .roster-toolbar-advanced:has(#roster-new-filter[hidden]){grid-template-columns:minmax(5.6cqw,.48fr) minmax(8cqw,1fr) auto auto}
+.roster-detail-modal .voice-preview{display:grid;gap:.35cqw;padding:.7cqw;margin:.55cqw 0;background:#18212d;border:1px solid #778698;border-radius:.3cqw}
+.roster-detail-modal .voice-preview h3{margin:0}
+.roster-detail-modal .voice-preview-row{display:flex;align-items:center;flex-wrap:wrap;gap:.4cqw}
+.roster-detail-modal .voice-preview-row b{min-width:5cqw}
+.roster-detail-modal .voice-preview-row .mini-btn{min-width:3.5cqw}
+.roster-detail-modal .voice-preview-status{min-height:1.2em;color:#c5d4e2;font-size:.95cqw}
+
+/* Detail header: preserve the registered wide portrait and surface public links
+   beside the character's identity, without a large empty link panel. */
+#modal:has(.roster-detail-modal) .modal-inner{width:76%;max-height:90%;padding:1.45cqw 2cqw}
+#modal:has(.roster-detail-modal) .modal-heading{display:flex;align-items:center;justify-content:space-between;position:sticky;top:-1.45cqw;z-index:4;background:#0b1624;padding:.45cqw 0;gap:1cqw}
+#modal:has(.roster-detail-modal) .modal-heading h2,#modal:has(.roster-detail-modal) #modal-close-top{margin:0}
+#modal:has(.roster-detail-modal) #modal-close-top{flex:none;min-width:7cqw;padding:.45cqw .9cqw}
+.cast-profile-hero{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(130deg,#243348,#080d16);border:1px solid #8a9ab0;border-radius:.5cqw;padding:1cqw 1.25cqw;min-height:12cqw}
+.cast-profile-hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#0c1420 0%,#0c1420f0 32%,#0c1420a5 51%,#0c142018 72%,transparent 88%);pointer-events:none}
+.cast-profile-portrait{position:absolute;right:0;top:0;width:45%;height:100%;object-fit:contain;object-position:right center;z-index:-2}
+.cast-profile-portrait.card-portrait{width:100%;height:100%;object-fit:contain;object-position:right center}
+.cast-profile-info{position:relative;max-width:60%;min-width:0}
+.cast-profile-name{display:flex;gap:.65cqw;align-items:center;flex-wrap:wrap;color:#f4f7fc}
+.cast-profile-name .rank{font:600 1.75cqw Georgia,serif;padding:.12cqw .5cqw;flex:none}
+.cast-profile-name h3{font-size:1.9cqw;margin:0;overflow-wrap:anywhere}
+.cast-profile-cost{display:flex;gap:.9cqw;flex-wrap:wrap;margin:.25cqw 0!important;color:#b6cfe5;font-size:1cqw}
+.cast-profile-hero .detail-roles{font-size:1cqw;margin:.3cqw 0 .6cqw!important;color:#d9e7f4}
+.cast-profile-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.4cqw;margin:.5cqw 0 0;max-width:31cqw}
+.cast-profile-stats div{padding:.35cqw .2cqw;text-align:center;background:#152334c9;border:1px solid #647c91;border-radius:.2cqw}
+.cast-profile-stats dt{font-size:.77cqw;color:#aec7d9}
+.cast-profile-stats dd{margin:0;color:#e6f5ff;font:600 1.3cqw Georgia,serif;font-variant-numeric:tabular-nums}
+.cast-profile-links{display:flex;gap:.45cqw;align-items:center;flex-wrap:wrap;margin-top:.65cqw}
+.cast-profile-links[hidden]{display:none}
+.cast-profile-links-label{font-size:.85cqw;color:#a4bacd;margin-right:.15cqw}
+.cast-social-link,.cast-social-link:visited{display:inline-flex;align-items:center;justify-content:center;gap:.42cqw;padding:.38cqw .65cqw;min-height:2.4cqw;border:1px solid #61778a;border-radius:.32cqw;background:linear-gradient(135deg,#253749,#101a27);color:#eaf2ff;text-decoration:none;font-size:.95cqw;font-weight:600;white-space:nowrap}
+.cast-social-link:hover,.cast-social-link:focus-visible{color:#fff;border-color:#b8d8f0;background:#30485e;text-decoration:none}
+.cast-social-link.social-youtube{border-color:#976064}
+.cast-social-icon{display:flex;align-items:center;justify-content:center;font-size:1.45cqw;line-height:1;color:#f1f5fa}
+.cast-social-link.social-youtube .cast-social-icon{color:#f04c55}
+.cast-social-icon svg{width:1.35cqw;height:1.05cqw;display:block}
+.cast-social-arrow{color:#a9bfd1;font-size:.8cqw;margin-left:.25cqw}
+.roster-detail-modal .cast-profile-section{margin:.85cqw 0 .4cqw;font-size:1.18cqw}
+.roster-detail-modal .detail-skill-heading{display:flex;align-items:baseline;justify-content:space-between;gap:.45cqw}
+.roster-detail-modal .detail-skill-heading small{white-space:nowrap}
